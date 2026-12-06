@@ -6,7 +6,6 @@ private/
 
 # Tooling
 node_modules/
-.claude/
 .vscode/
 .idea/
 *.log

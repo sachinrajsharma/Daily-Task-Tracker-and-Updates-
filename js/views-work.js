@@ -112,7 +112,7 @@ function vIssues(){
   const list=issuesFiltered(),shown=list.slice(0,300);
   const proj=i=>projById(i.project_id);
   return `<div class="pagehead"><div><h1>Issues</h1><div class="sub">${list.length} issue${list.length===1?'':'s'}${S.f.scope==='proj'&&p?' in '+esc(p.name):' across all projects'}</div></div>
-    <div class="row"><button class="btn ghost" data-act="exportcsv">Export for Jira (CSV)</button>${canWrite()?'<button class="btn" data-act="create">Create</button>':''}</div></div>
+    <div class="row"><button class="btn ghost" data-act="exportcsv">Export (CSV)</button>${canWrite()?'<button class="btn" data-act="create">Create</button>':''}</div></div>
    <div class="filters">${QUICK.map(([k,l])=>`<button class="pill" data-filter="quick" data-v="${k}" aria-pressed="${S.f.quick===k}">${esc(l)}</button>`).join('')}
      <button class="pill" data-scope="${S.f.scope==='proj'?'all':'proj'}" aria-pressed="${S.f.scope==='proj'}">Only ${p?esc(p.name):'this project'}</button></div>
    ${filterBar(p,{epics:true,status:true,priority:true})}

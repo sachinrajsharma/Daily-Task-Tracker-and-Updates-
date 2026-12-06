@@ -76,7 +76,7 @@ test('user text is escaped everywhere it is shown', async () => {
   assert.ok(html.includes('&lt;img src=x onerror=alert(1)&gt;'));
 });
 
-test('Jira CSV export has Jira column names and quotes awkward text correctly', async () => {
+test('CSV export has standard column names and quotes awkward text correctly', async () => {
   const csv = await as('u-alex', `let out='';globalThis.download=(n,m,t)=>{out=t};
     const i=await createIssue({project_id:'p-WEB',summary:'Comma, "quote" and\\nnewline',description:'line1\\nline2',labels:['a','b'],type:'story',story_points:3});
     await exportCsv([i]);return out`);

@@ -13,7 +13,7 @@ Browser ── supabase-js ──► Supabase (PostgREST + Auth) ──► Postg
 1. **The database is the authority.** The browser asks for things; Postgres decides. Roles, the QA gate, one-active-sprint, key
    numbering and the audit trail are all enforced in SQL, so they hold for every client, including someone calling the REST API by hand.
 2. **No build step.** Plain scripts loaded in order from `index.html`. You can read, change and reload without tooling.
-3. **Jira-shaped data.** Every column has a counterpart in Jira's CSV import, so leaving is an export, not a migration project.
+3. **Portable data.** Everything can be exported to CSV or JSON, so leaving is an export, not a migration project.
 4. **Optimistic UI.** Changes appear immediately and are rolled back with a message if the database refuses them.
 
 ## Data model

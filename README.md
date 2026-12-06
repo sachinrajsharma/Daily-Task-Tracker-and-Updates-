@@ -2,7 +2,7 @@
 
 # Tracker and Updates
 
-**A self-hosted, Jira-style issue tracker with boards, sprints, reports and daily team updates.**
+**A self-hosted issue tracker with boards, sprints, reports and daily team updates.**
 No build step. No servers to run. Your data stays in your own free Supabase project.
 
 [![CI](https://github.com/sachinrajsharma/Daily-Task-Tracker-and-Updates-/actions/workflows/ci.yml/badge.svg)](https://github.com/sachinrajsharma/Daily-Task-Tracker-and-Updates-/actions/workflows/ci.yml)
@@ -25,12 +25,12 @@ No build step. No servers to run. Your data stays in your own free Supabase proj
 ## Why this exists
 
 Small teams need more than a to-do list but do not always need (or want to pay for) a full enterprise tool.
-Tracker and Updates gives you the parts of Jira that teams use every day, in one static web page backed by a database you own:
+Tracker and Updates gives you the parts of a full project tracker that teams use every day, in one static web page backed by a database you own:
 
 - you see **who is doing what, what is blocked, and what ships this week**;
 - each person posts a short **daily update**;
 - stakeholders get a **dashboard and a weekly summary** without reading tickets;
-- when you outgrow it, **one click exports your issues in Jira's CSV format**.
+- when you outgrow it, **one click exports all your issues to CSV**.
 
 > The live demo runs entirely in your browser with sample data. Nothing you do there is saved or sent anywhere.
 
@@ -48,7 +48,7 @@ Tracker and Updates gives you the parts of Jira that teams use every day, in one
 | **Daily updates** | A short "done / doing / blockers / hours" note per person per day, private to the author and the admin. |
 | **Roles** | Admin, Developer, QA and Viewer. A per-project **QA gate** lets only QA or an admin move issues to Done. |
 | **Search** | Press `/` to search or jump straight to an issue by key. Press `c` to create. |
-| **Export** | Jira-ready CSV and a full JSON backup. See [Moving to Jira](docs/jira-migration.md). |
+| **Export** | CSV and a full JSON backup. See [Exporting your data](docs/exporting-data.md). |
 | **Light and dark themes**, keyboard friendly, responsive down to phone width. | |
 
 <table>
@@ -130,7 +130,7 @@ supabase/           database setup
 tests/              database and app tests
 ```
 
-Design principles: **no build step** (read it, change it, reload it), **the database is the authority** (the UI never decides who is allowed to do something), and **every column maps to a Jira CSV column** so you are never locked in.
+Design principles: **no build step** (read it, change it, reload it), **the database is the authority** (the UI never decides who is allowed to do something), and **everything can be exported** to CSV or JSON so you are never locked in.
 
 ## Development
 
@@ -167,4 +167,4 @@ To report a vulnerability privately, see [SECURITY.md](SECURITY.md).
 
 [MIT](LICENSE).
 
-Jira is a trademark of Atlassian. This project is independent and is not affiliated with, endorsed by or sponsored by Atlassian.
+Built by Sachin Sharma.

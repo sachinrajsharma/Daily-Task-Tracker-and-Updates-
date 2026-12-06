@@ -107,7 +107,7 @@ async function loadAll(){
     S.err='';reindex();S.ready=true;
   }catch(e){
     S.err=(e&&e.message)||'Could not load';
-    if(/relation .* does not exist|schema cache|issues/i.test(S.err))S.err+=' Run supabase/002_jira_upgrade.sql in the Supabase SQL editor first.';
+    if(/relation .* does not exist|schema cache|issues/i.test(S.err))S.err+=' Run supabase/02_tracker.sql in the Supabase SQL editor first.';
   }finally{loading=false}
   scheduleRender();
 }

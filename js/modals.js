@@ -194,9 +194,9 @@ function openFriday(){
     <div class="row"><button class="btn" data-act="copyfriday">Copy</button><button class="btn ghost" data-act="closemodal">Close</button></div></div>`);
 }
 
-/* ---------- export (Jira-ready) ---------- */
-const JIRA_STATUS={todo:'To Do',in_progress:'In Progress',in_review:'In Review',in_testing:'In Testing',blocked:'Blocked',done:'Done'};
-const JIRA_TYPE={epic:'Epic',story:'Story',task:'Task',bug:'Bug',subtask:'Sub-task',spike:'Task'};
+/* ---------- export ---------- */
+const EXPORT_STATUS={todo:'To Do',in_progress:'In Progress',in_review:'In Review',in_testing:'In Testing',blocked:'Blocked',done:'Done'};
+const EXPORT_TYPE={epic:'Epic',story:'Story',task:'Task',bug:'Bug',subtask:'Sub-task',spike:'Task'};
 const csvCell=v=>{v=v==null?'':String(v);return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
 const stamp=v=>{if(!v)return '';const d=new Date(v);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
 function download(name,mime,text){
@@ -218,7 +218,7 @@ async function exportCsv(list){
     const p=projById(i.project_id),par=i.parent_id?issueById(i.parent_id):null;
     const ep=i.type==='subtask'?'':(par&&par.type==='epic'?par.key:'');
     const cm=(cBy[i.id]||[]).map(c=>`${stamp(c.created_at)};${(person(c.author)||{}).email||''};${c.body}`);
-    return [i.key,i.number,p.key,p.name,JIRA_TYPE[i.type],i.summary,JIRA_STATUS[i.status],PRI_LABEL[i.priority],(person(i.assignee)||{}).email||'',(person(i.reporter)||{}).email||'',i.description,
+    return [i.key,i.number,p.key,p.name,EXPORT_TYPE[i.type],i.summary,EXPORT_STATUS[i.status],PRI_LABEL[i.priority],(person(i.assignee)||{}).email||'',(person(i.reporter)||{}).email||'',i.description,
       ...pad2(i.labels||[],maxL),...pad2(i.components||[],maxC),sprintOf(i),ep,i.type==='subtask'&&par?par.number:'',i.story_points??'',i.original_estimate??'',Math.round(loggedHours(i.id)*100)/100||'',i.due||'',stamp(i.created_at),stamp(i.updated_at),stamp(i.resolved_at),i.flagged?'Impediment':'',...pad2(cm,maxM)];
   });
   const csv='﻿'+[head,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n');

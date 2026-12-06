@@ -32,7 +32,7 @@ The project is deliberately **dependency-free in the browser and has no build st
   and add a test in `tests/db.test.mjs`. The UI may *also* check, to give a friendly message, but it is never the only check.
 - **SQL must be safe to run twice** (`create ... if not exists`, `drop policy if exists` then `create policy`, and so on), and new schema changes go in a **new numbered file**
   (`03_...sql`), not into an old one that people have already run.
-- Keep every column mappable to Jira's CSV import. If you add a field, consider the export in `js/modals.js` and `docs/jira-migration.md`.
+- Keep your data portable. If you add a field, include it in the export in `js/modals.js` and in `docs/exporting-data.md`.
 - Keep screens usable by keyboard, with visible focus, labels on inputs, and sensible behaviour at 375 px wide and in the dark theme.
 - Prefer small, readable functions and short comments that say **why**, not what.
 

@@ -1,7 +1,8 @@
 {
   "name": "tracker-and-updates",
   "version": "2.0.0",
-  "description": "A self-hosted, Jira-style issue tracker with boards, sprints, reports and daily updates. Static site plus Supabase, no build step.",
+  "description": "A self-hosted issue tracker with boards, sprints, reports and daily updates. Static site plus Supabase, no build step.",
+  "author": "Sachin Sharma",
   "license": "MIT",
   "private": false,
   "type": "commonjs",
@@ -15,6 +16,6 @@
   "repository": { "type": "git", "url": "git+https://github.com/sachinrajsharma/Daily-Task-Tracker-and-Updates-.git" },
   "bugs": { "url": "https://github.com/sachinrajsharma/Daily-Task-Tracker-and-Updates-/issues" },
   "homepage": "https://github.com/sachinrajsharma/Daily-Task-Tracker-and-Updates-#readme",
-  "keywords": ["issue-tracker", "jira-alternative", "kanban", "scrum", "sprint", "supabase", "self-hosted", "project-management", "vanilla-js"],
+  "keywords": ["issue-tracker", "project-tracker", "kanban", "scrum", "sprint", "supabase", "self-hosted", "project-management", "vanilla-js"],
   "devDependencies": { "@electric-sql/pglite": "^0.3.0" }
 }

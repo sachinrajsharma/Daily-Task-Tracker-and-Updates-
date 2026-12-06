@@ -6,7 +6,7 @@ All notable changes are recorded here. The format follows [Keep a Changelog](htt
 
 ## [2.0.0] - 2026-12-06
 
-A rebuild from a single-table daily task list into a Jira-style tracker.
+A rebuild from a single-table daily task list into a full issue tracker.
 
 ### Added
 - Projects with keys, and issues of type epic, story, task, bug, sub-task and spike, with automatic keys such as `APP-12`.
@@ -18,7 +18,7 @@ A rebuild from a single-table daily task list into a Jira-style tracker.
 - Stakeholder dashboard with project status, blocked and overdue work, workload per person, and a generated weekly summary.
 - Roles: admin, developer, QA and viewer, with a per-project QA gate that lets only QA or an admin move issues to Done.
 - Team management in the app (`invite_user`), without using the SQL editor.
-- Export: Jira-ready CSV and a full JSON backup.
+- Export: CSV and a full JSON backup.
 - Sample workspace (`?demo`) with a role switcher, and a light and dark theme.
 - Automated tests: 13 database tests against real Postgres (PGlite) and 11 application tests, plus a secret scan; GitHub Actions CI.
 - `supabase/upgrade_from_dev_daily_tracker.sql` to carry tasks over from version 1.

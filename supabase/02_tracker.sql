@@ -1,8 +1,8 @@
 -- Tracker and Updates: issues, projects, sprints, comments, work logs and history.
 -- Run once in the Supabase SQL editor after 01_core.sql. Safe to run again.
--- Every column maps to a Jira CSV import column, so moving to Jira later is an export and an import.
+-- Every field can be exported to CSV or JSON, so your data is never locked in.
 
--- 1. Roles: manager (= Jira admin), developer, qa, viewer (read only, e.g. a stakeholder).
+-- 1. Roles: manager (admin), developer, qa, viewer (read only, e.g. a stakeholder).
 alter table public.allowed_users drop constraint if exists allowed_users_role_check;
 alter table public.allowed_users add  constraint allowed_users_role_check check (role in ('manager','developer','qa','viewer'));
 alter table public.profiles      drop constraint if exists profiles_role_check;

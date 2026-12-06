@@ -206,8 +206,8 @@ function vSettings(){
        <label class="f">Colour<input data-pf="color" type="color" value="${esc(p.color)}"${ro} style="height:34px"></label></div>
       <div class="row"><label class="row"><input type="checkbox" data-pf="qa_gate"${p.qa_gate?' checked':''}${ro}> Only QA or an admin can move issues to Done</label>
         <label class="row"><input type="checkbox" data-pf="archived"${p.archived?' checked':''}${ro}> Archived</label></div></section>`).join('')}
-      <section class="panel"><h3 style="margin-bottom:8px">Export, for moving to Jira later</h3>
-        <p class="sub" style="margin:0 0 10px">The CSV uses Jira's own column names (Issue Type, Status, Priority, Sprint, Epic Link, Component/s, Labels, Comment) so Jira's CSV importer can map each one. The backup JSON keeps everything, including comments and links.</p>
+      <section class="panel"><h3 style="margin-bottom:8px">Export your data</h3>
+        <p class="sub" style="margin:0 0 10px">The CSV has one row per issue with standard column names (Issue Type, Status, Priority, Assignee, Sprint, Epic Link, Labels, Comment and more) and opens in any spreadsheet or importer. The backup JSON keeps everything, including comments and links.</p>
         <div class="row"><button class="btn" data-act="exportall">Export all issues (CSV)</button><button class="btn ghost" data-act="exportbackup">Full backup (JSON)</button></div></section>
       ${isAdmin()?`<section class="panel"><h3 style="margin-bottom:8px">New project</h3><form id="projForm" class="row"><label class="f" style="width:110px">Key<input id="np-key" maxlength="6" placeholder="ABC" required style="text-transform:uppercase"></label><label class="f grow">Name<input id="np-name" required></label><button class="btn" type="submit" style="align-self:end">Create project</button></form><p class="sub" style="margin:8px 0 0">The key becomes the prefix of every issue (ABC-1, ABC-2). It cannot be changed later.</p></section>`:''}</div>`;
   }else{
