@@ -1,0 +1,14 @@
+# Local configuration and private files
+config.js
+private/
+.env
+.env.*
+
+# Tooling
+node_modules/
+.claude/
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db
