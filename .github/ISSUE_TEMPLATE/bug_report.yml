@@ -1,0 +1,52 @@
+name: Bug report
+description: Something is broken or behaves unexpectedly
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. Please do **not** include passwords, API keys or private project data.
+        For security problems, use [private reporting](https://github.com/sachinrajsharma/Daily-Task-Tracker-and-Updates-/security/advisories/new) instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the board
+        2. Drag an issue to Done
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where does it happen?
+      options:
+        - Sample workspace (?demo)
+        - Real Supabase project
+        - Both
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Chrome 131, Firefox 133, Safari 18 ...
+  - type: dropdown
+    id: role
+    attributes:
+      label: Your role in the app
+      options: [Admin, Developer, QA, Viewer, Not signed in]
+  - type: textarea
+    id: console
+    attributes:
+      label: Console errors or screenshots
+      description: Open the browser developer tools (F12) and paste any red errors, or drag in a screenshot.

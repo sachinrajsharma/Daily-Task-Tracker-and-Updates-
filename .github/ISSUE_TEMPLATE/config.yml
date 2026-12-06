@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/sachinrajsharma/Daily-Task-Tracker-and-Updates-/security/advisories/new
+    about: Please report security problems privately, not as a public issue.
+  - name: Question or idea
+    url: https://github.com/sachinrajsharma/Daily-Task-Tracker-and-Updates-/discussions
+    about: Ask how to do something or float an idea before opening an issue.
